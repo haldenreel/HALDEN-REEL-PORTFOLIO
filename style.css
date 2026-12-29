@@ -157,6 +157,8 @@ body.booking main,body.booking footer,body.booking nav[aria-label=Main]{display:
 .reel:hover .pl{opacity:0;transform:scale(.8)}
 .rt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;font-size:14px}
 .rt b{font-weight:600;letter-spacing:-.01em}.rt small{opacity:.8;font-variant-numeric:tabular-nums}
+.reels.row{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:899px){.reels.row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(62%,260px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.reels.row>.reel{scroll-snap-align:start}}
 .privacy{display:flex;gap:14px;align-items:flex-start;margin-top:clamp(24px,3vw,40px);padding:18px 22px;border:1px solid var(--line);border-radius:20px;background:rgba(var(--wr),.04);color:var(--mut);font-size:15px;max-width:68ch}
 .privacy svg{flex:none;margin-top:2px;color:var(--o)}
 #vdlg{width:min(400px,calc(100% - 24px));background:#000;border-radius:28px}
