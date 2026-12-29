@@ -1,3 +1,4 @@
+
 (function(){
 'use strict';
 var ENDPOINT=''; /* a form service URL that accepts JSON. Leave empty until you have one. */
@@ -117,7 +118,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 
 /* process timeline */
 (function(){
-  var CLIP='assets/clip.mp4';
+  var CLIP='assets/videos/video-01.mp4';
   var list=$('#process .steps');if(!list)return;
   var S=$$('li',list).map(function(l){return{t:$('h3',l).textContent,d:$('p',l).textContent}});
   var short=['Brand','Strategy','Create','Review','Publish','Grow'];
@@ -182,17 +183,6 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
   }
   new ResizeObserver(function(){if(stage.offsetWidth!==lw)requestAnimationFrame(lock)}).observe(stage);
   if(document.fonts)document.fonts.ready.then(lock);
-})();
-
-/* services accordion */
-(function(){
-  var rows=$$('.svc');
-  function set(r,o){r.classList.toggle('open',o);$('.svc-h',r).setAttribute('aria-expanded',o)}
-  rows.forEach(function(r){
-    $('.svc-h',r).addEventListener('click',function(){var o=!r.classList.contains('open');rows.forEach(function(q){set(q,false)});set(r,o)});
-    if(fine)r.addEventListener('mouseenter',function(){rows.forEach(function(q){set(q,q===r)})});
-  });
-  set(rows[0],true);
 })();
 
 /* cards: tilt and light follow the pointer */
@@ -266,6 +256,9 @@ $('#copy').textContent='© '+new Date().getFullYear()+' Halden Reel. All rights 
   });
 })();
 })();
+
+;
+
 /* Email buttons: open the Gmail composer in a new tab on desktop; phones use their own mail app via mailto */
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[data-mail]');if(!a)return;
@@ -273,7 +266,11 @@ document.addEventListener('click',function(e){
   e.preventDefault();
   window.open('https://mail.google.com/mail/?view=cm&fs=1&to=halden.reel%40gmail.com&su='+encodeURIComponent('Enquiry for Halden Reel'),'_blank','noopener');
 });
-(function(){var d=[["assets/reel1.mp4", "assets/reel1.jpg"], ["assets/reel2.mp4", "assets/reel2.jpg"], ["assets/reel3.mp4", "assets/reel3.jpg"], ["assets/reel4.mp4", "assets/reel4.jpg"]];[].forEach.call(document.querySelectorAll('.reel'),function(c,i){var v=c.querySelector('video');c.dataset.src=d[i][0];c.dataset.poster=d[i][1];v.poster=d[i][1];v.src=d[i][0]})})();
+
+;
+(function(){var d=[["assets/videos/video-02.mp4", "assets/images/image-03.jpg"], ["assets/videos/video-03.mp4", "assets/images/image-04.jpg"], ["assets/videos/video-04.mp4", "assets/images/image-05.jpg"], ["assets/videos/video-05.mp4", "assets/images/image-06.jpg"]];[].forEach.call(document.querySelectorAll('.reel'),function(c,i){var v=c.querySelector('video');c.dataset.src=d[i][0];c.dataset.poster=d[i][1];v.poster=d[i][1];v.src=d[i][0]})})();
+;
+
 (function(){
   var cards=[].slice.call(document.querySelectorAll('.reel')),dlg=document.getElementById('vdlg'),vd=document.getElementById('vd'),
       fine=matchMedia('(hover:hover) and (pointer:fine)').matches,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -295,6 +292,9 @@ document.addEventListener('click',function(e){
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
   document.getElementById('vd-x').addEventListener('click',function(){dlg.close()});
 })();
+
+;
+
 (function(){
   var root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function el(tag,cls,parent){var e=document.createElement(tag);if(cls)e.className=cls;e.setAttribute('aria-hidden','true');parent.appendChild(e);return e}
@@ -328,6 +328,10 @@ document.addEventListener('click',function(e){
   }
   frame();
 })();
+
+;
+(function(){'use strict';
+
 /* Dot Matrix toggle, from zerowing.in/toggles. checked = light mode. */
 class ToggleBase extends HTMLElement {
   static W = 360; static H = 220; static observedAttributes = ['checked'];
@@ -607,6 +611,11 @@ class DotMatrix extends ToggleBase {
   }
 }
 customElements.define('tg-dotmatrix', DotMatrix);
+
+})();
+;
+(function(){'use strict';
+
 /* Liquid glass tabs (smoked optical glass, SDF + marching squares), adapted from zerowing.in/optic.
    Section navigation with scroll-spy. Springs drive a stretching lens; the glass casing bulges around it. */
 (function(){
@@ -845,4 +854,6 @@ class GlassTabs extends HTMLElement{
   }
 }
 customElements.define('glass-tabs',GlassTabs);
+})();
+
 })();
