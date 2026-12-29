@@ -252,3 +252,11 @@ html.lock{overflow:hidden}
 
 @font-face{font-family:'Sancreek';src:url(assets/fonts/font-01.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 .hero h1{font-family:'Sancreek',var(--f),cursive;font-weight:400;letter-spacing:.01em;font-size:clamp(3.4rem,14vw,13rem);-webkit-text-stroke:3px currentColor;paint-order:stroke fill}
+
+/* all four reels in one row on every screen */
+.reels.row{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;overflow:visible;padding-bottom:0}
+@media(max-width:599px){.reels.row{gap:6px}}
+@media(max-width:599px){.reels.row>.reel{min-width:0}
+.reels.row .rt{display:none}
+.reels.row .rl{justify-content:center}
+.reels.row .pl{transform:scale(.6)}}
